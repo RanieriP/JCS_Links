@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jcstech.portal",
+      "sha256_cert_fingerprints": [
+        "BA:88:AE:EF:EB:A2:5E:B5:73:EB:55:AE:B7:2A:41:BF:6B:85:93:F7:26:D4:BD:EB:15:08:69:C9:46:00:43:F9"
+      ]
+    }
+  }
+]
