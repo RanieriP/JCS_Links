@@ -6,8 +6,13 @@ O endereço https do app Portal JCS TECH: **https://app.jcstech.com.br**.
   o app direto por um link https (Android App Links). Leva o pacote do app
   (`com.jcstech.portal`) e o SHA-256 da chave de assinatura do app
   no Google Play (Play Console › Integridade do app › Assinatura do app).
-- `404.html` e `index.html`: quem abre o link sem o app (PC, iPhone) vai para
-  o mesmo endereço no `portal.jcstech.com.br`.
+- `404.html` e `index.html` (iguais): a página de quando o link cai no
+  navegador. No Android, no caminho do cartão, ela abre o app pelo
+  `intent://` com o pacote e o endereço próprio do app
+  (`portaljcstech://portaljcstech.com/...`), que não depende da verificação
+  do link; se o navegador não deixar abrir sozinho, mostra o botão "Abrir no
+  app". Sem o app, ou no PC e no iPhone, vai para o mesmo endereço no
+  `portal.jcstech.com.br`.
 - `.nojekyll`: sem ele o GitHub Pages não publica a pasta `.well-known`.
 - `CNAME`: o subdomínio do GitHub Pages.
 

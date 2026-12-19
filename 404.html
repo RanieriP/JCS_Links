@@ -5,14 +5,59 @@
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portal JCS TECH</title>
-  <script>
-    // Sem o app do Portal no aparelho (PC, iPhone, app desatualizado), o
-    // link do QR abre aqui: vai para o mesmo endereço no portal.
-    location.replace('https://portal.jcstech.com.br' + location.pathname +
-      location.search + location.hash);
-  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center;
+           justify-content: center; font-family: system-ui, sans-serif;
+           background: #f4f5f7; color: #1f2933; }
+    main { max-width: 360px; padding: 32px 24px; text-align: center; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 15px; line-height: 1.4; margin: 0 0 24px; color: #52606d; }
+    a.botao { display: block; padding: 16px; border-radius: 12px;
+              background: #0b4f8a; color: #fff; font-size: 17px;
+              font-weight: 600; text-decoration: none; }
+    a.texto { display: inline-block; margin-top: 20px; font-size: 15px;
+              color: #0b4f8a; }
+    [hidden] { display: none; }
+  </style>
 </head>
 <body>
-  <p><a href="https://portal.jcstech.com.br">Abrir o Portal JCS TECH</a></p>
+  <main id="android" hidden>
+    <h1>Cartão de lote</h1>
+    <p>Se o app não abriu sozinho, toque no botão.</p>
+    <a class="botao" id="abrir" href="#">Abrir no app Portal JCS TECH</a>
+    <a class="texto" id="navegador" href="https://portal.jcstech.com.br">Continuar no navegador</a>
+  </main>
+  <noscript><p><a href="https://portal.jcstech.com.br">Abrir o Portal JCS TECH</a></p></noscript>
+  <script>
+    // O link do QR do cartão (https://app.jcstech.com.br/producao/cartao?codigo=XXXXXX).
+    // Com o app do Portal no Android e o link verificado (App Links), o
+    // Android abre o app e esta página nem aparece. Ela aparece quando o
+    // link cai no navegador: PC, iPhone, app sem a versão nova, link ainda
+    // não verificado no aparelho ou câmera que abre tudo no navegador.
+    //   - No Android, no caminho do cartão: abre o app pelo intent:// com o
+    //     pacote (com.jcstech.portal) e o endereço próprio do app
+    //     (portaljcstech://portaljcstech.com/...), que todas as versões do
+    //     app conhecem e que não depende da verificação. Sem o app, o
+    //     Android segue para o mesmo endereço no portal. Se o navegador não
+    //     deixar abrir sozinho, fica o botão.
+    //   - No resto (PC, iPhone, outro caminho): o mesmo endereço no portal.
+    (function () {
+      var caminho = location.pathname + location.search + location.hash;
+      var portal = 'https://portal.jcstech.com.br' + caminho;
+      var android = /Android/i.test(navigator.userAgent);
+      var cartao = /^\/producao\/cartao\/?$/.test(location.pathname);
+      if (!android || !cartao) {
+        location.replace(portal);
+        return;
+      }
+      var app = 'intent://portaljcstech.com' + location.pathname + location.search +
+        '#Intent;scheme=portaljcstech;package=com.jcstech.portal;' +
+        'S.browser_fallback_url=' + encodeURIComponent(portal) + ';end';
+      document.getElementById('abrir').href = app;
+      document.getElementById('navegador').href = portal;
+      document.getElementById('android').hidden = false;
+      location.replace(app);
+    })();
+  </script>
 </body>
 </html>
